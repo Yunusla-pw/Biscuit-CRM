@@ -59,6 +59,7 @@ Businesses pay for storage several times over: once for Google Workspace or Micr
   - **Hire:** book out tools, plant or furniture without booking more than you have, see what's late back, and invoice by the day or week.
 - **Saved cards:** charge a business customer's card for each repeat invoice, through your own Stripe account, once they've agreed. See [card-payments.md](docs/card-payments.md#charging-a-saved-card-for-repeat-invoices).
 - **Sales steps:** choose what has to happen before a customer moves to each stage, and who can agree to skip it. Biscuit checks what it can see and someone ticks the rest. See [sales-steps.md](docs/sales-steps.md).
+- **Competitors and referrals:** who else a customer is talking to, why quotes were lost and how you do against each competitor, and who sent you each customer and what they're owed for it. See [competitors-and-referrals.md](docs/competitors-and-referrals.md).
 - **Sales territories:** give postcodes or places to people, and new leads go to whoever covers them. See [territories.md](docs/territories.md).
 - **Contracts:** write them from your own clauses, lock a version, sign on screen, in the customer portal (experimental) or on paper, and be told before one renews. A change made after signing shows. See [contracts.md](docs/contracts.md).
 - **Hiring:** a page to apply on, applications scored side by side, interviews, letters to start from, and a new starter's checklist when you hire. Applications are never shared by team sync, and are deleted when their time is up. See [recruitment.md](docs/recruitment.md).
@@ -129,6 +130,7 @@ What has actually been proven, and how. Updated for every release.
 
 **Built, not yet proven on real accounts or data:**
 
+- Competitors and referrals: automated tests, plus one person's run in Chrome on a production build with the sample business (27 December 2026): a competitor listed with its notes, a quote lost to them and counted, and a referral's reward due, given and noted. Not yet by two people through team sync, or in a real business.
 - Targets: automated tests, plus one person's run in Chrome on a production build with the sample business (27 December 2026), with the figures checked by hand. Not yet by two people through team sync, or in a real business.
 - Prices and bundles: automated tests, including an order's refund adding up to what was paid, plus one person's run in Chrome on a production build with the sample business (27 December 2026): a trade price, a price for ten, a bundle, a quote through to an order. Not yet by two people through team sync, or in a real business.
 - Quick actions: automated tests, plus one person's run in Chrome on a production build with the sample business (27 December 2026): notes, an email handed to the mail app, a list, a supplier form, and the extension on a test page. Not yet tried: sending from a real Gmail or Outlook account, the extension in Gmail or Outlook, sharing between two real accounts, and the browser's own AI.

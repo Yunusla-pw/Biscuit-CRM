@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**Competitors and referrals** (27 December 2026)
+- Say who else a customer is talking to on their panel, under **Up against**. If a director has written notes on that competitor in Management → Business set-up, they show there. ([guide](docs/competitors-and-referrals.md))
+- When a quote is turned down, record why and who they chose. It can be filled in later.
+- Won and lost (Quotes): how many quotes you win, why the rest are lost, and how you do against each competitor.
+- Referrals (Marketing → Referrals): who sent you each customer, what those customers have been invoiced, and who's owed a reward. Set the reward in Business set-up. Biscuit keeps a note once it's given; it doesn't move money.
+
 **Targets and orders show what really happened** (27 December 2026)
 - Fixed: Sales this month, on the pipeline, counted a customer as a sale whenever their record was edited, lost sales once the order moved on, and compared every call ever logged with this month's sales.
 - Fixed: Management → KPIs & targets worked out money as £1,250 for every deal, and counted all time against a daily, weekly or monthly target. Any figures it showed for money were wrong.
