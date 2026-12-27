@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+**Targets and orders show what really happened** (27 December 2026)
+- Fixed: Sales this month, on the pipeline, counted a customer as a sale whenever their record was edited, lost sales once the order moved on, and compared every call ever logged with this month's sales.
+- Fixed: Management → KPIs & targets worked out money as £1,250 for every deal, and counted all time against a daily, weekly or monthly target. Any figures it showed for money were wrong.
+- Fixed: a target the MD set for a department was saved for the MD, so nobody's screen used it. Those old ones now show as Whole business. Delete and set them again if they were meant for a department.
+- Fixed: Orders, in Customer Services, made up order numbers and values from the customer list. It now shows the real orders from Operations.
+- Fixed: Customer Services showed answer-speed, ticket and refund limits that nobody had set.
+- Fixed: a sales order's announcement always said it was by the Managing Director. It says who raised it.
+- Sales, value, calls and tickets are counted from your records, once each. Targets can be for a person, a department or the whole business, show in Employee Hub, leave out bank holidays, and are shared by team sync.
+
 **Charge a saved card for repeat invoices** (27 December 2026)
 - For business customers: they pay one invoice by a link that says what they're agreeing to, and Biscuit can charge that card for the next ones. By a button, or by itself if you tick it. ([guide](docs/card-payments.md#charging-a-saved-card-for-repeat-invoices))
 - Each invoice is charged once, never for more than they agreed to, and a card that's turned down waits for you. Your Stripe key needs two more permissions.

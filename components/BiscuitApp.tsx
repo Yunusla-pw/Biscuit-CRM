@@ -395,7 +395,7 @@ function Dashboard() {
         content: `Sales team generated Sales Order ${orderNum} (£${totalVal.toFixed(2)}). Stock moved to 'Reserved' status and dispatched to Operations for picking. Payment method: ${soPaymentRoute}.`,
         category: 'Sales Order',
         department: 'Sales',
-        actor: 'Managing Director',
+        actor: senderName || 'Someone',
         badgeColor: 'border-sky-500/30 text-sky-300 bg-sky-500/10',
         createdAt: new Date().toISOString()
       });
@@ -2062,8 +2062,6 @@ function Dashboard() {
         <>
           <SalesPacingHUD
             currentUser={senderName}
-            department={department}
-            contacts={contacts}
           />
           {(isMD || isIT) && (
             <div className="flex justify-end gap-2 mb-3">
