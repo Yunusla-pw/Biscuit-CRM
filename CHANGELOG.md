@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**Fixes from two people testing on Microsoft 365** (27 December 2026)
+- Org Roster: a Team Leader or above can be chosen as someone's manager straight away. You had to raise their clearance level as well, and nothing said so.
+- Org Roster: Customer Services is in the list of departments when you add someone.
+- When two people change the same thing, a colleague's version shows their name as well as their email.
+
 **Try two versions of a website form** (27 December 2026)
 - Show each version to about half your visitors and see which brings in more enquiries. No cookies. ([guide](docs/marketing.md#trying-two-versions-of-a-form)) **If you have a relay, deploy it again first** ([how](workers/webhook-relay/README.md#deploy)).
 - Biscuit only names a winner when the gap is much bigger than chance usually makes, so checking every day doesn't fool you.
