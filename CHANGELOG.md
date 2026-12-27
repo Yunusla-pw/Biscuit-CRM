@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+**Pipelines of your own** (27 December 2026)
+- Add pipelines beside the main one, such as New business, Renewals or Tenders, with your own stages. A director does it in Management → Business set-up. ([guide](docs/pipelines.md))
+- They hold deals, so one customer can be in several at once. Each deal has a value, an owner, a date, what happens next, and a history.
+- See what's open, what's likely to come in, what's past its date, and how many you win.
+- Contracts coming to the end of their term are listed, ready to add as renewals.
+- The main pipeline works as it did.
+
 **More at the till** (27 December 2026)
 - Things followed by batch or serial number can be sold, and go back to the right one if they're returned.
 - Fixed: a cash sale could be refunded to a card, which is a known way to steal from a till. No more can go back to a card than was paid by card.
