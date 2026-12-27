@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**Social media posts** (27 December 2026)
+- Marketing → Social posts: write a post once, see how it fits each network, and plan the month. You post it yourself, with the words and pictures ready to copy or share. ([guide](docs/social-posts.md))
+- Posts due today or late show on the Marketing tab and in What needs your attention.
+- Links to your own forms say which post and network brought each enquiry.
+
 **Ordering in the customer portal** (27 December 2026)
 - Business customers you switch on can order stock from their portal page, at their own prices. You choose the items, and they see stock in words, never numbers.
 - Orders arrive in the Customer inbox. A person confirms each one, and it becomes a sales order with stock reserved. Or say no, and they see why.
