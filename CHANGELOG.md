@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+**Two people changing one customer** (27 December 2026)
+- When two people change different details of the same customer while apart, such as a phone number and a gate code, Biscuit now keeps both instead of asking which version to keep. It still asks if they changed the same detail, or details that belong together, such as an email address and the consent given for it. Everyone needs the new version: a computer still on an old one may ask as before.
 **A till, for selling over the counter** (27 December 2026)
 - Scan or pick, take cash or use your own card machine, print or email a receipt, and give refunds. Switch it on in Management → Business set-up. ([guide](docs/till.md))
 - Count up at the end of the day, and Biscuit puts that day's sales and VAT in your books. The VAT return says if a till hasn't been closed.
