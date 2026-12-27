@@ -38,6 +38,7 @@
 - Marketing → Results: follow people from opening your form or booking page, to enquiring, to buying, for 30 days, 90 days or all time, and see which link, campaign or website they came from. No cookies, and nothing kept about visitors. **Deploy your relay again** to start counting.
 - Links to your form and booking pages in campaign emails say which campaign they're from, so an enquiry through one counts for it by itself.
 - Sales forecast (Quotes → Sales forecast): what's agreed, what's likely and the most it could be, for this month and the next two. It goes by how often your own quotes are accepted, and says so when there aren't enough to tell.
+- Surveys (Marketing → Surveys): ask customers how a job or order went, by a link of their own. Answers show on their record, and low scores are flagged for a call. If you have a webhook relay, deploy it again first.
 - Accepted quotes can be booked as a job. The invoice is exactly what the customer agreed, and the quote can't be billed twice.
 - Repeat visits: a job can say how often to go back, and the next visit is booked when one is finished.
 - Equipment (Jobs → Equipment): customers' and your own, with a service schedule, warranty and history. Finishing a service job sets when it's next due.
