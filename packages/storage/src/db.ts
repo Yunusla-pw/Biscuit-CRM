@@ -558,6 +558,8 @@ export interface BoardTask {
   progress: number;
   dependencies: string[];
   durationDays: number;
+  /** Hours of work it should take, for planning people's weeks. */
+  hours?: number;
 }
 
 /** One XP award. `key` stops the same event paying twice (e.g. 'invoice_paid:INV-0042'). */
@@ -668,6 +670,8 @@ export class BiscuitDB extends Dexie {
   equipment!: Table<import('./equipment').Equipment, string>;
   equipmentLog!: Table<import('./equipment').EquipmentLog, string>;
   qualityChecks!: Table<import('./qualityChecks').QualityCheck, string>;
+  workBoards!: Table<import('./workBoards').WorkBoard, string>;
+  workItems!: Table<import('./workBoards').WorkItem, string>;
   recurringInvoices!: Table<import('./recurring').RecurringInvoice, string>;
   timeEntries!: Table<import('./timeTracking').TimeEntry, string>;
   expenseClaims!: Table<import('./expenses').ExpenseClaim, string>;
@@ -835,6 +839,11 @@ export class BiscuitDB extends Dexie {
       surveys: 'id',
       surveyInvites: 'id, contactId',
       surveyResponses: 'id'
+    });
+    // Boards people design themselves, and what's on them.
+    this.version(31).stores({
+      workBoards: 'id',
+      workItems: 'id, boardId'
     });
   }
 }
