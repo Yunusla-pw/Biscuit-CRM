@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+**Biscuit Intelligence** (27 December 2026)
+- Calls can be written down as they happen, on your own computer, with who said what. Or bring in a transcript from Teams, Zoom or a phone system, or a recording.
+- Each one is marked on your own scorecard, with links to the words behind every mark, coaching, and what each side said they'd do.
+- During a call: what you haven't asked yet, and what to say when price or a competitor comes up.
+- Deals at risk, which also lower the lead score, with the reason.
+- A library of best calls with the customer's details taken out, and training made from them.
+- For managers: scores over time, what to coach, and whether better calls lead to sales.
+- Private to your computer unless you share a call, and deleted after 90 days unless you change that. See [call-intelligence.md](docs/call-intelligence.md).
+- Call recordings now have you on the left and the other person on the right.
+- A call's length no longer includes the time spent saving its recording.
+
 **Sales territories** (27 December 2026)
 - Give postcodes or places to people in Management → Business set-up. New leads from your website forms and imports go to whoever covers them. Off until you add some. ([guide](docs/territories.md))
 - With several people on one territory, a lead goes to whoever has the fewest open. Anyone on leave today is passed over.
