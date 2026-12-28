@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**Ask about your sales** (28 December 2026)
+- In Quotes, ask why quotes are lost, who's winning the most, what's holding things up, who might buy again, or what to do first. The answer and its figures are worked out from your records, not written by AI. ([guide](docs/ask.md#ask-about-your-sales))
+- It says when there's too little to go on, and when a difference between two people could be luck.
+- Fixed: asking "why are we losing quotes?" under Money got an answer about profit.
+
 **Paid tickets for events** (28 December 2026)
 - Charge for places at an event, by card, straight into your own Stripe account. **Deploy your relay again and add its Stripe webhook first.** ([guide](docs/events.md#taking-payment))
 - A place is kept for 30 minutes while someone pays. They see the total, who's selling and your refund terms before they do.
