@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**Team sync puts back damaged files** (28 December 2026)
+- If a change file in the shared folder was deleted or altered, colleagues who hadn't read it got nothing more from the computer that wrote it. That computer now notices, and makes it good within a few minutes. This covers locked details as well as everything else.
+- On Google and Microsoft, a file somebody else had written over was passed over for good. It's now read if the real one comes back.
+- Team sync says when it's happened, so you can find out who's changing them.
+
 **See several companies' figures together** (28 December 2026)
 - Money → For your accountant → **Part of a group**: each company saves a locked file of its account totals, and head office opens them side by side, with a simple total and a spreadsheet.
 - It isn't consolidated accounts: what the companies sold or owe each other is counted in both. The screen says so.
