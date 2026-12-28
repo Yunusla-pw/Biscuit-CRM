@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+**Make your own apps** (28 December 2026)
+- **More → Apps and boards → New app**: put a few boards together under one name, with a front page, a tab for each board, and a place in the menu. Start from a list, from boards you have, or from nothing. ([guide](docs/boards-and-workload.md#apps-several-boards-that-work-together))
+- Six more ready-made ones: equipment maintenance, quality control, compliance inspections, supplier assessments, customer onboarding, and things the business owns.
+- Removing an app leaves its boards and everything on them.
+- **Changed:** making a ready-made app for other people now takes someone who manages people, or the MD. Anyone can still make one for themselves, or make a board for others.
+- An app isn't a lock: with team sync on, everyone in the shared space still receives the records.
+
 **Small things from a first real business** (28 December 2026)
 - On a phone, buttons such as **Choose folder** in Backups no longer come out narrower than their own words. **Making** and **Warehouse** in the full view, and the **Customers** tab on a narrow phone, did the same.
 - Sort codes on invoices and in payment messages have their dashes, as in 12-34-56, however they were typed.
