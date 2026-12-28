@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**An API, for connecting other apps** (28 December 2026)
+- Marketing → Automations → **Let other apps in**: make a key for your own code, Zapier or Make, and choose what it can do. It can look up customers, quotes, invoices and stock, and add customers, notes and tasks. **Deploy your relay again first.** ([guide for developers](docs/api.md))
+- It goes through your own relay, so nothing's held on a Biscuit server. It answers while Biscuit is open on the computer the key was made on. Otherwise requests wait up to a day.
+- Costs, notes and locked fields are never sent. Contact details only go if you say so. An app can't change an email address that's already there.
+
 **A respect at work course to start from** (28 December 2026)
 - Bullying, discrimination and sexual harassment in six short lessons and a quiz: what they are, what to do if it happens to you or you see it, and what to do if someone says it's you. ([guide](docs/courses.md))
 - It includes the harassment rules that changed on 30 October 2026, and asks for two people staff can tell, in case one is the problem.
