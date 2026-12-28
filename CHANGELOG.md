@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**WhatsApp and Messenger, free** (28 December 2026)
+- Answer an enquiry or ticket, or write to a customer from their record: **WhatsApp** opens with your words ready, and **Messenger** copies them and opens your Page's inbox. You press send, then tell Biscuit you have.
+- Customer service → Inbox → **Add it here**: paste in a chat a customer started, so the team can see it and somebody owns it. A whole WhatsApp chat is split into who said what, and pasting it again adds only what's new.
+- Biscuit can't see either app, so nothing arrives by itself. See [customer-inbox.md](docs/customer-inbox.md#whatsapp-and-messenger).
+
 **Questions and answers** (28 December 2026)
 - A new page answers what people ask before trying Biscuit: cost, where records live, VAT, teams, moving in and out, and what isn't ready yet. It's linked from every public page and from Help and support.
 
