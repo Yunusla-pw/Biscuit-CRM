@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+**Questions and answers** (28 December 2026)
+- A new page answers what people ask before trying Biscuit: cost, where records live, VAT, teams, moving in and out, and what isn't ready yet. It's linked from every public page and from Help and support.
+
 **A smaller Google Calendar permission** (28 December 2026)
 - Biscuit now asks Google only for calendars you own, instead of every calendar you can edit. It has only ever used your main one, so leave, bookings and project dates work the same.
 - You don't need to do anything. You'll see the new wording next time you sign in with Google.
