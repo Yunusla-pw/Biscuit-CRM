@@ -674,6 +674,7 @@ export class BiscuitDB extends Dexie {
   invoices!: Table<import('./invoicing').Invoice, string>;
   /** Part of people's pay, so never shared by team sync. */
   commission!: Table<import('./commission').CommissionRow, string>;
+  projectCosts!: Table<import('./projectCosts').ProjectCost, string>;
   faults!: Table<import('./faults').Fault, string>;
   goodsBack!: Table<import('./goodsBack').GoodsBack, string>;
   itItems!: Table<import('./itRegister').ItItem, string>;
@@ -1160,6 +1161,10 @@ export class BiscuitDB extends Dexie {
     // Pictures and files in lessons, in pieces (courseFiles.ts).
     this.version(72).stores({
       courseFiles: 'id, file'
+    });
+    // What belongs to each project, to add up what it's cost (projectCosts.ts).
+    this.version(73).stores({
+      projectCosts: 'id'
     });
     // Keep this last. Another version added below it would switch it off, and with it the warning about a changed address.
     this.contacts.hook('updating', (changes, _id, was) => addressNote(changes as Record<string, any>, was));

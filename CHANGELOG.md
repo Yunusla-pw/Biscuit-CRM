@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**Project costs, and "what if"** (30 December 2026)
+- Money → **Project costs**: add up the jobs, bills, expenses and time on a whole project, and see what's left of its price. ([guide](docs/project-costs-and-what-if.md))
+- It warns you before a project goes over what you expected, and says so if a cost is missing.
+- Money → **What if**: try a price rise, a lost customer, somebody new or a loan, and see the next 12 months with and without it.
+- Neither changes your books. No accountant has checked them yet.
+
 **Team sync: somebody added on two computers before sharing** (30 December 2026)
 - If the same person was on two computers’ rosters before they started sharing, those computers no longer keep re-sending every quote, task, leave request and board that names them, once a minute. It used up storage requests and could turn an ordinary deletion into a question about two versions.
 - Somebody who joins that team later no longer gets that person on their roster twice.
