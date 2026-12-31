@@ -33,6 +33,19 @@ test('hanging up on a scammer logs the call, and doesn’t set a task to send th
   await box.getByRole('button', { name: 'I’ve hung up' }).click();
   await expect(box).toHaveCount(0);
   await expect.poll(async () => (await rows(page, 'callLogs')).length).toBe(calls + 1);
+  expect((await rows(page, 'callLogs')).at(-1).outcome).toBe('Scam Call');
+  // The report outlasts the call. The number is a customer's, so it isn't one to send to 7726.
+  const report = page.getByRole('dialog', { name: 'Report the call' });
+  await expect(report.getByText('it may be being faked', { exact: false })).toBeVisible();
+  await expect(report.getByRole('button', { name: 'Copy the text' })).toHaveCount(0);
+  await expect(report.getByText('Ring your bank first')).toHaveCount(0);
+  await report.getByLabel('Money, or bank or card details').check();
+  await expect(report.getByText('Ring your bank first')).toBeVisible();
+  await report.getByLabel('Who did they say they were?').fill('our bank');
+  await expect(report.getByLabel('Your report')).toHaveValue(/said they were: our bank[\s\S]*Asked for a code, PIN or password[\s\S]*What they got: money/);
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}report.png` });
+  await report.getByRole('button', { name: 'Close' }).click();
+  await expect(report).toHaveCount(0);
   expect((await rows(page, 'callLogs')).at(-1).notes).toBe('Felt like a scam, so I hung up.');
   await expect(page.getByRole('button', { name: 'End call and log it' })).toHaveCount(0);
   expect((await rows(page, 'tasks')).length).toBe(before);
@@ -60,9 +73,33 @@ test('during a call, a quote and an invoice can be started without losing the ca
   await bar.getByRole('button', { name: 'Back to the call' }).click();
   await does.getByRole('button', { name: 'Take a payment' }).click();
   await expect(bar).toBeVisible();
+  // Only the caller's, so the wrong customer isn't charged.
+  const caller = (await bar.locator('b').textContent())!, who = page.getByRole('table').getByRole('rowheader');
+  await expect(page.getByText(`Only what ${caller} owes`)).toBeVisible();
+  expect(new Set(await who.allTextContents())).toEqual(new Set([caller]));
   if (process.env.SHOT) { await page.waitForTimeout(800); await page.screenshot({ path: `${process.env.SHOT}call-pay.png` }); }
+  await page.getByRole('button', { name: 'Show everyone' }).click();
+  await expect.poll(async () => new Set(await who.allTextContents()).size).toBeGreaterThan(1);
   await bar.getByRole('button', { name: 'Back to the call' }).click();
   await page.getByRole('button', { name: 'End call and log it' }).click();
   await expect.poll(async () => (await rows(page, 'callLogs')).at(-1).notes).toBe('Wants two signs');
+  await expect(bar).toHaveCount(0);
+});
+
+test('refreshing the page during a call keeps the call and its notes', async ({ page }) => {
+  await sample(page);
+  await tab(page, 'More').click();
+  await page.getByRole('button', { name: /^Calls/ }).click();
+  await page.getByRole('button', { name: 'Log incoming' }).first().click();
+  await page.getByLabel('Notes', { exact: true }).fill('Wants two signs');
+  await page.reload();
+  const bar = page.getByRole('region', { name: 'Your call' });
+  await expect(bar).toContainText('On a call with');
+  await bar.getByRole('button', { name: 'Back to the call' }).click();
+  await expect(page.getByLabel('Notes', { exact: true })).toHaveValue('Wants two signs');
+  await page.getByRole('button', { name: 'End call and log it' }).click();
+  await expect.poll(async () => (await rows(page, 'callLogs')).at(-1).notes).toBe('Wants two signs');
+  await page.reload();
+  await expect(tab(page, 'More')).toBeVisible();
   await expect(bar).toHaveCount(0);
 });

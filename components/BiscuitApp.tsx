@@ -132,6 +132,7 @@ import SupportCard from '../components/SupportCard';
 import { ensureSelfProfile } from '../packages/storage/src/selfProfile';
 import OrgRosterDesk from '../components/OrgRosterDesk';
 import TelephonyDesk from '../components/TelephonyDesk';
+import { keptCall } from '../packages/storage/src/liveCall';
 import OnCallBar from '../components/OnCallBar';
 import CallIntelligence from '../components/CallIntelligence';
 import { tidyCalls } from '../packages/storage/src/callReviewStore';
@@ -417,6 +418,9 @@ function Dashboard() {
   useEffect(() => { const tidy = () => { tidyCalls().catch((e) => console.warn('Old calls not tidied:', e)); }; const first = setTimeout(tidy, 5_000), again = setInterval(tidy, 6 * 3_600_000); return () => { clearTimeout(first); clearInterval(again); }; }, []);
   const [quoteToBook, setQuoteToBook] = useState<string | null>(null);
   const [financeTab, setFinanceTab] = useState<MoneyScreen | undefined>();
+  /** Who's on the phone, when taking a payment from the call screen. Forgotten on leaving Finance. */
+  const [payFor, setPayFor] = useState<{ id: number; name: string } | null>(null);
+  useEffect(() => { if (viewModeWanted !== 'finance') setPayFor(null); }, [viewModeWanted]);
 
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [isHealthOpen, setIsHealthOpen] = useState(false);
@@ -921,6 +925,8 @@ function Dashboard() {
   const [newInvoice, setNewInvoice] = useState<{ for?: number } | null>(null);
   /** The call that's going on. Its screen is kept, out of sight, while they do something else. */
   const [onCall, setOnCall] = useState<{ name: string; startedAt: number } | null>(null);
+  // A call going on when the page was refreshed: TelephonyDesk picks it back up.
+  useEffect(() => { const k = keptCall(); if (k) setOnCall({ name: k.name, startedAt: k.startedAt }); }, []);
   const [ticketsAsked, setTicketsAsked] = useState(0);
   /** A message to go straight to, from a search or a pop-up. */
   const [firstMessage, setFirstMessage] = useState<{ room: string; id?: string; doc?: string } | null>(null);
@@ -2024,7 +2030,7 @@ function Dashboard() {
           onLive={setOnCall}
           onQuote={callSees.quotes ? (c) => { setQuoteFor(c.id ?? null); goTo('quotes'); } : undefined}
           onInvoice={seesMoney ? (c) => { setNewInvoice({ for: c.id }); goTo(simple ? 'invoices' : 'finance'); } : undefined}
-          onPayment={seesMoney ? () => { setFinanceTab('payments'); goTo('finance'); } : undefined}
+          onPayment={seesMoney ? (c) => { setPayFor(c.id != null ? { id: c.id, name: c.company || c.name } : null); setFinanceTab('payments'); goTo('finance'); } : undefined}
         />
         </div>
       )}
@@ -2094,6 +2100,8 @@ function Dashboard() {
           newInvoice={newInvoice}
           onNewInvoiceOpened={() => setNewInvoice(null)}
           startOn={financeTab}
+          payFor={payFor}
+          onEveryone={() => setPayFor(null)}
           onBack={() => { setFinanceTab(undefined); goTo('money'); }}
         />
       )}
