@@ -123,7 +123,12 @@
 - **Deploy your relay again** for their pages to know about late emails. ([guide](docs/subscriptions-for-people.md))
 
 **Team sync: retire the oldest change files** (29 December 2026)
-- The very first change files, written before shared spaces had names (December 2026), are accepted for a short migration window and then no longer, so each space only ever trusts files written for it. A device that old simply syncs once to rewrite them.
+- This is only for teams sharing through a folder or their own server. Change files from before 27 December 2026 don't say which space they were written for, and stop being read on 27 March 2027.
+- Each computer now replaces its own oldest files by itself the next time it syncs. **Open Biscuit CRM once before then on every computer that shared through a folder or server before 27 December.**
+- Team sync says if a colleague's computer still has some. If that computer is never opened again, one that joins after the date misses what was in those files but still gets everything written since. Colleagues who have them already keep them.
+- An old file copied in from another space over a computer's own is noticed, and what it really said is put back.
+- A computer put back from an older copy, such as a Windows restore, gets back what it had shared since. It didn't before, and that work can't now be cleared away for everyone else.
+- Files that have been replaced are deleted, not kept in the `rejected` folder.
 
 **Courses for customers: the locks** (30 December 2026, not usable yet)
 - The first part of a members' area, where customers will be able to open courses they've bought or been given. It lets people in and decides what they can open. Nothing in Biscuit CRM uses it yet. ([design](docs/customer-courses.md))
