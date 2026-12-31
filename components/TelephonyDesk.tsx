@@ -40,6 +40,12 @@ interface TelephonyDeskProps {
   /** Opens a call in Biscuit Intelligence. */
   onOpenReview: (id: string) => void;
   sees: Sees;
+  /** Told when a call starts and ends, so it carries on while they use another screen. */
+  onLive?: (call: { name: string; startedAt: number } | null) => void;
+  /** What can be done for a customer during a call. Each is left out if this person can't. */
+  onQuote?: (contact: Contact) => void;
+  onInvoice?: (contact: Contact) => void;
+  onPayment?: (contact: Contact) => void;
 }
 
 type Outcome = keyof typeof CALL_LOG_OUTCOME;
@@ -48,7 +54,7 @@ type Tab = 'ring' | 'back' | 'campaigns' | 'figures' | 'system';
 
 const PROTOCOL_KEY = 'biscuit_crm_cti_protocol', MINE_KEY = 'biscuit_crm_my_phone';
 
-export default function TelephonyDesk({ contacts, onOpenContact, currentUser, me, onOpenReview, sees }: TelephonyDeskProps) {
+export default function TelephonyDesk({ contacts, onOpenContact, currentUser, me, onOpenReview, sees, onLive, onQuote, onInvoice, onPayment }: TelephonyDeskProps) {
   const [protocol, setProtocol] = useState<DialProtocol | 'ours'>('tel');
   const plan = usePhonePlan(), myPhones = plan ? [...new Map(plan.teams.flatMap((t) => t.people).map((p) => [p.phone, p])).values()] : [];
   const [mine, setMine] = useState('');
@@ -113,6 +119,13 @@ export default function TelephonyDesk({ contacts, onOpenContact, currentUser, me
 
   // Don't leave a microphone open if the screen closes mid-call.
   useEffect(() => () => { writer.current?.t.stop(); recording.current?.cancel(); }, []);
+  const live = useRef(onLive);
+  live.current = onLive;
+  useEffect(() => { live.current?.(active ? { name: active.contact.company || active.contact.name, startedAt: active.startedAt } : null); }, [active]);
+  useEffect(() => () => live.current?.(null), []);
+  /** Calls are started from the list below it, so its panel would be off the top of the screen. */
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (active) panel.current?.scrollIntoView({ block: 'start' }); }, [active]);
 
   const startCall = (contact: Contact, direction: 'Outbound' | 'Inbound', from?: OnList) => {
     setActive({ contact, direction, startedAt: Date.now(), from });
@@ -236,8 +249,10 @@ export default function TelephonyDesk({ contacts, onOpenContact, currentUser, me
     }
   };
 
-  const endCall = async (ringNext = false) => {
+  const endCall = async (ringNext = false, scam = false) => {
     if (!active) return;
+    // A scammer doesn't get a quote: nothing is set to follow up, whatever was chosen.
+    const wrote = scam ? `${notes.trim()}${notes.trim() ? ' ' : ''}Felt like a scam, so I hung up.` : notes, step = scam ? 'none' : nextStep;
     // Before saving the recording, which can take a while.
     const duration = Math.floor((Date.now() - active.startedAt) / 1000);
     const rec = recState === 'recording' ? await stopRecording() : saved;
@@ -248,7 +263,7 @@ export default function TelephonyDesk({ contacts, onOpenContact, currentUser, me
 
     const recNote = rec ? ` Recording: ${rec.webUrl || rec.name}.` : '';
     const now = new Date().toISOString();
-    const entry = `\n[CALL ${now.slice(0, 16).replace('T', ' ')} · ${direction} · ${duration}s] ${outcome}, by ${currentUser}. ${notes || 'No notes.'}${recNote}`;
+    const entry = `\n[CALL ${now.slice(0, 16).replace('T', ' ')} · ${direction} · ${duration}s] ${outcome}, by ${currentUser}. ${wrote || 'No notes.'}${recNote}`;
     // Read again: a note may have been added during the call.
     const internalNotes = `${(await db.contacts.get(contact.id))?.internalNotes || ''}${entry}`;
 
@@ -261,7 +276,7 @@ export default function TelephonyDesk({ contacts, onOpenContact, currentUser, me
       direction,
       durationSeconds: duration,
       outcome: CALL_LOG_OUTCOME[outcome],
-      notes: `${notes}${recNote}`.trim(),
+      notes: `${wrote}${recNote}`.trim(),
       timestamp: now,
       ...(from ? { campaignId: from.campaign.id } : {}),
     });
@@ -275,8 +290,8 @@ export default function TelephonyDesk({ contacts, onOpenContact, currentUser, me
     const holidays = await ourBankHolidays();
     if (noCalls) { await setNoCalls(contact.id, true, currentUser); window.dispatchEvent(new Event('biscuit-contacts-changed')); }
     // The campaign brings back anyone who didn't answer, so its place on the list stands in for a task.
-    if (from) await recordCampaignCall(from.person.id, CALL_LOG_OUTCOME[outcome], { notInterested: nextStep === 'not_interested', noCalls }, holidays);
-    const plan = planFollowUp(contact, noCalls ? 'none' : nextStep, { today: now, dueOn: followUpOn || undefined, assignee: currentUser, bankHolidays: holidays });
+    if (from) await recordCampaignCall(from.person.id, CALL_LOG_OUTCOME[outcome], { notInterested: step === 'not_interested', noCalls }, holidays);
+    const plan = planFollowUp(contact, noCalls ? 'none' : step, { today: now, dueOn: followUpOn || undefined, assignee: currentUser, bankHolidays: holidays });
     const done = await applyFollowUp(contact.id, plan).catch(() => ({} as FollowUpDone));
     const said = written.current;
     written.current = null;
@@ -334,7 +349,7 @@ export default function TelephonyDesk({ contacts, onOpenContact, currentUser, me
 
       {/* Live call console */}
       {active && (
-        <div className="p-5 rounded-2xl bg-slate-900 border border-emerald-500/40 shadow-xl space-y-4">
+        <div ref={panel} className="scroll-mt-20 p-5 rounded-2xl bg-slate-900 border border-emerald-500/40 shadow-xl space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-800">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -353,6 +368,12 @@ export default function TelephonyDesk({ contacts, onOpenContact, currentUser, me
               )}
             </div>
           </div>
+
+          {active.contact.id != null && (
+            <div className="flex flex-wrap gap-2" role="group" aria-label={`Do something for ${active.contact.name}`}>
+              {([['Open their record', onOpenContact], ['New quote', onQuote], ['New invoice', onInvoice], ['Take a payment', onPayment]] as const).map(([what, go]) => go && <button key={what} type="button" onClick={() => go(contacts.find((c) => c.id === active.contact.id) ?? active.contact)} className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-100 hover:bg-slate-700">{what}</button>)}
+            </div>
+          )}
 
           <CallBrief key={active.contact.id} contact={active.contact} me={me} sees={sees} start />
 
@@ -476,7 +497,7 @@ export default function TelephonyDesk({ contacts, onOpenContact, currentUser, me
         </div>
       )}
 
-      {feelsOff && active && <CallScamHelper who={active.direction === 'Inbound' ? active.contact.company || active.contact.name : undefined} numberHeld={isUnproven(active.contact) ? undefined : active.contact.phone} onClose={() => setFeelsOff(false)} />}
+      {feelsOff && active && <CallScamHelper number={active.contact.phone || undefined} callerName={active.contact.name} who={active.direction === 'Inbound' ? active.contact.company || active.contact.name : undefined} numberHeld={isUnproven(active.contact) ? undefined : active.contact.phone} onHungUp={() => { setFeelsOff(false); void endCall(false, true); }} onClose={() => setFeelsOff(false)} />}
 
       {upNext && !active && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3">

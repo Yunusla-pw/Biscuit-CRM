@@ -7,16 +7,33 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Ear, PhoneOff, ShieldAlert, Square, X } from 'lucide-react';
 import { callAdvice, CALL_QUESTIONS, downloadSpeech, Listener, Listening, listeningSupport, listenForScams } from '../packages/storage/src/callGuard';
 import { Sign } from '../packages/storage/src/scamWords';
+import { db } from '../packages/storage/src/db';
+import { isUnproven } from '../packages/storage/src/scamDomains';
+import { findContactByNumber } from '../packages/storage/src/telephony';
 
 interface Props {
   /** Who the number matched, if anyone. A match proves nothing: caller ID can be faked. */
   who?: string;
   /** The number already on their record, to ring back on. */
   numberHeld?: string;
+  /** The number they're ringing from, and the name that came with it. Without one, it's asked for. */
+  number?: string;
+  callerName?: string;
+  /** On the call screen: ends and logs the call as one that felt wrong. */
+  onHungUp?: () => void;
   onClose: () => void;
 }
 
-export default function CallScamHelper({ who, numberHeld, onClose }: Props) {
+export default function CallScamHelper({ who: knownWho, numberHeld: knownNumber, number, callerName, onHungUp, onClose }: Props) {
+  const [typed, setTyped] = useState('');
+  const [found, setFound] = useState<{ who: string; held?: string } | null>(null);
+  useEffect(() => {
+    let on = true;
+    if (typed.replace(/\D/g, '').length < 10) { setFound(null); return; }
+    db.contacts.toArray().then((all) => { const c = findContactByNumber(all, typed); if (on) setFound(c ? { who: c.company || c.name, held: isUnproven(c) ? undefined : c.phone } : null); }).catch(() => {});
+    return () => { on = false; };
+  }, [typed]);
+  const who = knownWho ?? found?.who, numberHeld = knownNumber ?? found?.held, asks = !knownWho && !number;
   const [yes, setYes] = useState<Set<string>>(new Set());
   const [support, setSupport] = useState<Listening | null>(null);
   const [told, setTold] = useState(false);
@@ -86,12 +103,20 @@ export default function CallScamHelper({ who, numberHeld, onClose }: Props) {
         <div role="status" className="sticky -top-5 z-10">
           {(level !== 'none' || heard.length > 0) && (
             <div className={`rounded-xl border p-3 shadow-lg ${serious ? 'border-rose-500 bg-rose-950' : 'border-amber-500/60 bg-slate-950'}`}>
-              <p className={`flex items-center gap-2 text-base font-bold ${serious ? 'text-rose-100' : 'text-amber-200'}`}>{serious ? <><PhoneOff className="h-4 w-4" /> Hang up now</> : 'Be careful: check before doing anything'}</p>
+              <p className={`flex items-center gap-2 text-base font-bold ${serious ? 'text-rose-100' : 'text-amber-200'}`}>{serious ? <><PhoneOff className="h-4 w-4" /> Hang up on your phone now</> : 'Be careful: check before doing anything'}</p>
               <p className="text-sm text-slate-100">Say: “I’ll ring you back on the number we have.”</p>
+              {serious && <button type="button" onClick={onHungUp ?? onClose} className="mt-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-bold text-white hover:bg-rose-500">I’ve hung up</button>}
             </div>
           )}
         </div>
 
+        {asks && (
+          <label className="block text-xs font-semibold text-slate-200">What number are they ringing from? <span className="font-normal text-slate-400">It isn’t saved.</span>
+            <input type="tel" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" maxLength={30} className="mt-1 block w-full rounded-lg border border-slate-700 bg-slate-950 p-2 font-mono text-sm font-normal text-slate-100" />
+          </label>
+        )}
+        {number && <p className="text-sm text-slate-200">On the phone: <strong className="text-white">{who || callerName || 'somebody not in your records'}</strong>, from <span className="font-mono">{number}</span></p>}
+        {!who && (number || typed.replace(/\D/g, '').length >= 10) && <p className="rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-slate-300">That number isn’t on any of your customers.</p>}
         {who && <p className="rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-slate-300">The number matches <strong className="text-white">{who}</strong>, but that doesn’t prove it’s them. Caller ID can be faked.</p>}
 
         <fieldset className="space-y-1.5">
